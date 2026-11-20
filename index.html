@@ -1,0 +1,381 @@
+<!-- -----------------------------------------------------------------------------------------------------------
+ Kaylar Imaitum - A00205760
+ UED100 - Assessment 2 
+Amazon User Interface Prototype
+
+This is my code for my assessment 2 submission,displaying an amazon user interface prototype. It includes a 
+header with asearch bar, product cards, and a basket counter. I have also included a footer and a header with
+a logo and navigation links.  ** The page is responsive and works with different screen sizes.
+------------------------------------------------------------------------------------------------------------ -->
+
+
+<!-- Lets the browser know that this is a HTML5 webpage -->
+<!DOCTYPE html>
+
+<!-- Sets the webpage to display contentin english language-->
+<html lang="en">
+
+<!-- <head> provides context about the webpage; important information and settings for browser. -->
+<head>
+  <!-- Sets character encoding to support letters, symbols, etc. -->
+  <meta charset="UTF-8">
+
+  <!-- Ensures width and scale responsiveness so webpage adapts to different screen sizes. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sets the 'page title' that shows on browser tab -->
+  <title>(NOT)Amazon.com.au: Shop all ...</title>
+
+  <!-- Connects the webpage to the CSS file and links to the local href file path. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- <body> holds the content that will be shown on the webpage. -->
+<body>
+
+  <!--SECTION 1: Header -->
+
+  <header class="header">
+
+    <!-- Creates logo (just text for now). To use an image instead, replace the
+         <a> with:  <img src="images/logo.png" alt="Logo"> -->
+    <a href="#" class="logo">amazon<span class="logo-small">.com.au</span></a>
+
+    <!-- Creates section for delivery location -->
+    <div class="deliver-to">
+      <span class="small-text">Deliver to Kaylar</span>
+      <span class="bold-text">Melbourne 3000</span>
+    </div>
+
+    <!-- Creates search bar that allows user to search for products, using search-bar and search-form
+     to allow css and js to interact-->
+    <form class="search-bar" id="search-form">
+      <!-- Creates the text box where user will type-->
+      <input type="text" id="search-input" placeholder="Search products">
+      <!-- Creates the search button using type="submit" to make a click send the form -->
+      <button type="submit" class="search-button">&#128269;</button>
+    </form>
+
+    <!-- Greeting, account and list link -->
+    <div class="header-link">
+      <span class="small-text">Hello Kaylar,</span>
+      <span class="bold-text">Account &amp; Lists</span>
+    </div>
+
+    <!-- Returns & orders link -->
+    <div class="header-link">
+      <span class="small-text">Returns</span>
+      <span class="bold-text">&amp; orders</span>
+    </div>
+
+    <!-- Basket and cart item count using id="basket-count" to update number when item added to basket -->
+    <div class="basket">
+      &#128722; <span id="basket-count">0</span>
+      <span class="bold-text">Basket</span>
+    </div>
+  </header>
+
+  <!-- SECTION 2: Navigation Bar - with false links -->
+  <nav class="nav-bar">
+    <a href="#">&#9776; All</a>
+    <a href="#">Browsing History</a>
+    <a href="#">Gift Cards</a>
+    <a href="#">Prime</a>
+    <a href="#">Customer Service</a>
+  </nav>
+
+  <!-- Seperated section <main> to wrap all the main content -->
+  <main class="main-content">
+
+    <!-- Section 3: Promotional Grid with pictures -->
+
+    <section class="promo-grid">
+
+      <!--5 PROMO GRID TILES; includes pictures, captions and caters to deaf users-->
+      <a href="#" class="promo-tile">
+        <img src="images/promo-1.jpg" alt="Active essentials">
+        <!-- creates bold caption under the picture. -->
+        <span class="promo-title">ACTIVE ESSENTIALS</span>
+        <!-- creates descriptive caption -->
+        <span class="promo-text">The latest activewear picks.</span>
+      </a>
+
+      <a href="#" class="promo-tile">
+        <img src="images/promo-2.jpg" alt="Self-care essentials">
+        <span class="promo-title">SELF-CARE ESSENTIALS</span>
+        <span class="promo-text">Treat yourself and unwind in style.</span>
+      </a>
+
+      <a href="#" class="promo-tile">
+        <img src="images/promo-3.jpg" alt="Loungewear">
+        <span class="promo-title">LOUNGEWEAR</span>
+        <span class="promo-text">Soft sets and cosy layers for lazy days.</span>
+      </a>
+
+      <a href="#" class="promo-tile">
+        <img src="images/promo-4.jpg" alt="Running Gear">
+        <span class="promo-title">RUNNING GEAR</span>
+        <span class="promo-text">Ready to hit the track and touch the finish line.</span>
+      </a>
+
+      <a href="#" class="promo-tile">
+        <img src="images/promo-5.jpg" alt="At Home Fitness">
+        <span class="promo-title">AT HOME FITNESS</span>
+        <span class="promo-text">Everything you need to stay fit from the comfort of your home.</span>
+      </a>
+    </section>
+
+    <!-- Section 4: "Featured categories" displayed in circular imaages w/ captions -->
+    <section class="section">
+      <!-- creates a big heading. -->
+      <h2 class="section-title">Featured categories</h2>
+
+      <div class="category-row">
+
+        <!-- creates the circles, allowing js to make it look clickable-->
+        <a href="#" class="category-item">
+          <div class="category-circle">
+            <img src="images/cat-dresses.jpg" alt="Dresses">
+          </div>
+          <span class="category-name">Dresses</span>
+        </a>
+
+        <a href="#" class="category-item">
+          <div class="category-circle">
+            <img src="images/cat-shoes.jpg" alt="Shoes">
+          </div>
+          <span class="category-name">Shoes</span>
+        </a>
+
+        <a href="#" class="category-item">
+          <div class="category-circle">
+            <img src="images/cat-jewellery.jpg" alt="Jewellery">
+          </div>
+          <span class="category-name">Jewellery</span>
+        </a>
+
+        <a href="#" class="category-item">
+          <div class="category-circle">
+            <img src="images/cat-handbags.jpg" alt="Handbags">
+          </div>
+          <span class="category-name">Handbags</span>
+        </a>
+
+        <a href="#" class="category-item">
+          <div class="category-circle">
+            <img src="images/cat-accessories.jpg" alt="Accessories">
+          </div>
+          <span class="category-name">Accessories</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 5.1: Best Sellers row -->
+    <section class="section">
+
+      <!-- Heading + "See more" link sitting side by side. -->
+      <div class="section-heading">
+        <h2 class="section-title">Best sellers</h2>
+        <a href="#" class="see-more">See more</a>
+      </div>
+
+      <!-- The row that holds the 5 product cards. -->
+      <div class="product-row">
+
+        <!-- ----------------------------------------------------------
+        This section is for each 'product card', displaying image, price, product title, review
+        and button to 'add to basket', also tells js to use data-name to update the basket number
+        when added. Includes prime badge as well.
+        Source: data-* attributes - MDN Web Docs 
+             --------------------------------------------------------- -->
+        <div class="product-card" data-name="laneige">
+
+          <div class="product-image">
+            <img src="images/product-1.jpg" alt="Laneige Lip Sleeping Mask, Vanilla 20g">
+          </div>
+
+          <div class="product-info">
+            <!-- sets the price -->
+            <div class="price">
+              $<span class="price-dollars">21</span><span class="price-cents">50</span>
+            </div>
+
+            <!-- Product title. -->
+            <div class="product-title">Laneige Lip Sleeping Mask, Vanilla 20g</div>
+
+            <!-- creates review star rating and notes how many reviews available -->
+            <div class="rating">
+              <span class="stars" data-rating="4"></span>
+              <span class="review-count">94</span>
+            </div>
+
+            <!-- The button that also adds to basket total -->
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card" data-name="amazon fire tv stick 4k max (newest model)">
+          <div class="product-image">
+            <img src="images/product-2.jpg" alt="Amazon Fire TV Stick 4K Max (Newest Model)">
+          </div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">150</span><span class="price-cents">00</span></div>
+            <div class="product-title">Amazon Fire TV Stick 4K Max (Newest Model)</div>
+            <div class="rating"><span class="stars" data-rating="4"></span><span class="review-count">6,864</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card" data-name="ugreen case for iphone 18 pro max/17 pro max">
+          <div class="product-image">
+            <img src="images/product-3.jpg" alt="UGREEN Case for iPhone 18 Pro Max/17 Pro Max">
+          </div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">22</span><span class="price-cents">68</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">UGREEN Case for iPhone 18 Pro Max/17 Pro Max</div>
+            <div class="rating"><span class="stars" data-rating="4.8"></span><span class="review-count">1,280</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card" data-name="apple airpods 5 wireless earbuds">
+          <div class="product-image">
+            <img src="images/product-4.jpg" alt="Apple AirPods 5 Wireless Earbuds">
+          </div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">198</span><span class="price-cents">00</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">Apple AirPods 5 Wireless Earbuds</div>
+            <div class="rating"><span class="stars" data-rating="4.6"></span><span class="review-count">482</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="product-card" data-name="biodance bio-collagen real deep mask, overnight hydrogel mask|34g x 4ea">
+          <div class="product-image">
+            <img src="images/product-5.jpg" alt="BIODANCE Bio-Collagen Real Deep Mask, Overnight Hydrogel Mask|34g x 4ea">
+          </div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">18</span><span class="price-cents">89</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">BIODANCE Bio-Collagen Real Deep Mask, Overnight Hydrogel Mask|34g x 4ea</div>
+            <div class="rating"><span class="stars" data-rating="4.6"></span><span class="review-count">718</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!--Section 5.2: Top Rated row -->
+
+    <section class="section">
+      <div class="section-heading">
+        <h2 class="section-title">Top rated</h2>
+        <a href="#" class="see-more">See more</a>
+      </div>
+
+      <div class="product-row">
+
+        <!-- Card 1 -->
+        <div class="product-card" data-name="sony wh1000xm6 noise cancelling wireless headphones, pink">
+          <div class="product-image"><img src="images/product-6.jpg" alt="Sony WH1000XM6 Noise Cancelling Wireless Headphones, Pink"></div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">496</span><span class="price-cents">00</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">Sony WH1000XM6 Noise Cancelling Wireless Headphones, Pink</div>
+            <div class="rating"><span class="stars" data-rating="4.2"></span><span class="review-count">426</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card" data-name="2l dehumidifiers for room damp,air home dehumidifier for home air purifier with led light">
+          <div class="product-image"><img src="images/product-7.jpg" alt="2L Dehumidifiers for Room Damp,Air Home Dehumidifier for Home Air Purifier with LED Light"></div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">65</span><span class="price-cents">02</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">2L Dehumidifiers for Room Damp,Air Home Dehumidifier for Home Air Purifier with LED Light</div>
+            <div class="rating"><span class="stars" data-rating="4.2"></span><span class="review-count">116</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card" data-name="neween linen sheer curtains set of 2 woven voile panel, natural, 132x274cm">
+          <div class="product-image"><img src="images/product-8.jpg" alt="Neween Linen Sheer Curtains"></div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">46</span><span class="price-cents">99</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">Neween Linen Sheer Curtains Set of 2 Woven Voile Panel, Natural, 132x274cm</div>
+            <div class="rating"><span class="stars" data-rating="4.5"></span><span class="review-count">224</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card" data-name="ray ban meta gen 2 wayfarer">
+          <div class="product-image"><img src="images/product-9.jpg" alt="Ray Ban Meta Gen 2 Wayfarer"></div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">630</span><span class="price-cents">00</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">Ray Ban Meta Gen 2 Wayfarer</div>
+            <div class="rating"><span class="stars" data-rating="4.5"></span><span class="review-count">944</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="product-card" data-name="comptia security+ get certified get ahead: sy0-701 study guide">
+          <div class="product-image"><img src="images/product-10.jpg" alt="CompTIA Security+ Get Certified Get Ahead: SY0-701 Study Guide"></div>
+          <div class="product-info">
+            <div class="price">$<span class="price-dollars">74</span><span class="price-cents">75</span></div>
+            <div class="prime">&#10004;prime</div>
+            <div class="product-title">CompTIA Security+ Get Certified Get Ahead: SY0-701 Study Guide</div>
+            <div class="rating"><span class="stars" data-rating="4.6"></span><span class="review-count">422</span></div>
+            <button class="add-to-basket">Add to basket</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section 6: Footer - false links and copyright notice -->
+
+  <footer class="footer">
+    
+    <div class="footer-main">
+    <div class="footer-columns">
+
+      <div class="footer-column">
+        <h3>Let Us Help You</h3>
+        <ul>
+          <li><a href="#">Your Account</a></li>
+          <li><a href="#">Your Orders</a></li>
+          <li><a href="#">Delivery Rates &amp; Policies</a></li>
+          <li><a href="#">Returns &amp; Replacements</a></li>
+          <li><a href="#">Customer Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">This is a prototype page created by Kaylar Imaitum. Not real.</p>
+  </footer>
+
+  <!-- script made to go at the bottom so the page loads first, and so jQuery comes before script.
+       js in order for it it to work. Loads the jQuery library from the internet (a "CDN").User 
+       needs to be online for this to work. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- 2) Loads JavaScript file. -->
+  <script src="js/script.js"></script>
+</body>
+</html>

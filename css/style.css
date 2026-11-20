@@ -1,0 +1,392 @@
+/*style.css  */
+
+/* preset colours for the webpage, written as hex codes */
+/* Source: CSS variables (custom properties) - MDN Web Docs (n.d.-a) */
+:root {
+  --dark-blue: #131a22;      /*top header bar colour */
+  --nav-blue: #232f3e;       /*thinner nav bar colour */
+  --orange: #febd69;         /*search button colour */
+  --link-blue: #007185;      /*"See more" hyperlink colour */
+  --prime-blue: #00a8e1;     /*prime badge colour */
+  --card-background: #ffffff;/*seamlessbackground behind product pictures */
+  --text-dark: #111111;      /*main text colour */
+  --text-grey: #565959;      /*lighter grey text for review count */
+  --star-orange: #b35900;    /*review star colour */
+}
+
+/* These rules apply to everything, ensuring the browser doesnt add defualt spacing. */
+* {
+  margin: 0;                 
+  padding: 0;   
+  box-sizing: border-box;    
+}
+
+/* Sets the font (w/ options for different browsers), text colour and background page colour */
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  color: var(--text-dark);
+  background: white;
+}
+
+/* Removes the blue underlining from all links and makes sure it copies text colours around it. */
+a {
+  text-decoration: none;
+  color: inherit; 
+}
+
+/* prevents image stretching and leaves a gap */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* A helper class. Anything with class="hidden" disappears. JavaScript uses this. */
+.hidden {
+  display: none;
+}
+
+/* 2. HEADER (top dark bar) */
+/* Source: Flexbox row layout - MDN Web Docs (n.d.-b) */
+.header {
+  background: var(--dark-blue);
+  color: white;
+  display: flex;             /* FLEXBOX: puts the children side by side in a row */
+  align-items: center;       /* centres them vertically */
+  gap: 20px;                 /* space between each item */
+  padding: 10px 20px;        /* 10px top/bottom, 20px left/right */
+}
+
+/* create emboldened amazon logo (word). */
+.logo {
+  font-size: 28px;
+  font-weight: bold; 
+}
+
+/* creates small ".com.au" part of the logo. */
+.logo-small {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+/* Small grey text in header */
+.small-text {
+  display: block;
+  font-size: 12px;
+}
+
+/* Bold text in header */
+.bold-text {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  flex: 1;
+}
+
+/* The text box with rounded corners*/
+.search-bar input {
+  flex: 1;                   
+  padding: 10px;
+  border: none;             
+  border-radius: 5px 0 0 5px;
+  font-size: 16px;
+}
+
+/* The orange button*/
+.search-button {
+  background: var(--orange);
+  border: none;
+  padding: 0 15px;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Basket on the far right. */
+.basket {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* The number in the basket. */
+#basket-count {    
+  color: var(--orange);
+  font-weight: bold;
+}
+
+
+/* 3. Navigation bar */
+.nav-bar {
+  background: var(--nav-blue);
+  color: white;
+  display: flex;
+  gap: 25px;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+/* rule to underline the nav links when your mouse hovers over them.*/
+.nav-bar a:hover {
+  text-decoration: underline;
+}
+
+/* Ensures sufficient spacing throughout page. */
+.section {
+  margin-top: 50px;
+}
+
+/* rules for section titles; sizing */
+.section-title {
+  font-size: 32px;
+}
+
+/* Heading + "See more" titles */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.see-more {
+  color: var(--link-blue);
+  font-size: 18px;
+}
+
+.see-more:hover {
+  text-decoration: underline;
+}
+
+/* 5. Promotional Tiles */
+/* Source: CSS Grid with repeat(5, 1fr) columns - MDN Web Docs (n.d.-c) */
+.promo-grid {
+  display: grid;                       
+  grid-template-columns: repeat(5, 1fr);     
+  gap: 20px;
+}
+
+.promo-tile img {
+  width: 100%;
+  height: 230px; 
+  object-fit: cover;         
+  background: #ddd;          
+}
+
+.promo-title {
+  display: block;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.promo-text {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+
+/* Featured categories section */
+.category-row {
+  display: flex;
+  justify-content: space-around; 
+  margin-top: 25px;
+}
+
+.category-item {
+  text-align: center;
+  width: 200px;
+}
+
+/* The grey circle. */
+.category-circle {
+  width: 200px;
+  height: 200px;
+  background: #eeeeee;
+  border-radius: 50%;        
+  display: flex;
+  align-items: center;      
+  justify-content: center;   
+  overflow: hidden;          
+  transition: transform 0.2s;
+}
+
+/* Circle gets bigger when hovered over. */
+.category-circle:hover {
+  transform: scale(1.05);
+}
+
+/* JavaScript adds this class to the clicked circle (see script.js). */
+.category-circle.selected {
+  box-shadow: 0 0 0 4px var(--orange);
+}
+
+.category-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-name {
+  display: block;
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+/*  PRODUCT ROWS & PRODUCT CARDS */
+
+/*sets 5 cards per row */
+.product-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 3px;
+}
+
+/* One product card. */
+.product-card {
+  background: var(--card-background);
+  display: flex;
+  flex-direction: column; 
+}
+
+/* Hover effect: a soft shadow appears under the card. */
+.product-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);  
+}
+
+.product-image {
+  height: 300px;
+  background: #efefef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.product-info {
+  padding: 12px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;                 
+  flex: 1;
+}
+
+/* ----- Price ----- */
+.price {
+  font-size: 14px;
+}
+
+.price-dollars {
+  font-size: 26px;       
+  font-weight: bold;
+  margin-left: 1px;
+}
+
+.price-cents {
+  font-size: 13px;          
+  vertical-align: top;      
+  position: relative;
+  top: 3px;
+}
+
+/* The Prime badge. */
+.prime {
+  color: var(--prime-blue);
+  font-weight: bold;
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* Product name. */
+.product-title {
+  font-size: 15px;
+  line-height: 1.4;         
+  margin-top: 8px;
+}
+
+/* Stars and review count */
+.rating {
+  font-size: 13px;
+  color: var(--text-grey);
+}
+
+.stars {
+  color: var(--star-orange);
+  font-size: 16px;
+  margin-right: 5px;
+}
+
+/* Add to basket button  */
+.add-to-basket {
+  margin-top: auto;      
+  background: #ffd814;       
+  border: none;
+  border-radius: 20px;       
+  padding: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-to-basket:hover {
+  background: #f7ca00;     
+}
+
+/* "No results" message from the search. */
+#no-results {
+  text-align: center;
+  font-size: 20px;
+  margin-top: 40px;
+}
+
+
+/* Footer */
+.footer {
+  background: var(--nav-blue);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+}
+
+
+/* MOBILE / SMALL SCREEN RULES
+   @media means "only apply these rules IF the screen is this size".
+/* Tablets: screens 900px wide or smaller -> show 3 per row. */
+/* Source: media queries for responsive layout - MDN Web Docs (n.d.-e) */
+
+@media (max-width: 900px) {
+  .promo-grid,
+  .product-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .category-row {
+    flex-wrap: wrap;         
+    gap: 20px;
+  }
+}
+
+/* Phones: screens up to 600px wide show 2 per row. */
+@media (max-width: 600px) {
+  .promo-grid,
+  .product-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Hide a few header bits so the bar isn't crowded. */
+  .deliver-to,
+  .header-link {
+    display: none;
+  }
+}
