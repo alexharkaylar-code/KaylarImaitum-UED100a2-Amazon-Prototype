@@ -33,6 +33,9 @@ a logo and navigation links.  ** The page is responsive and works with different
 <!-- <body> holds the content that will be shown on the webpage. -->
 <body>
 
+  <!-- keyboard users a shortcut to the products. -->
+  <a class="skip-link" href="#products">Skip to products</a>
+
   <!--SECTION 1: Header -->
 
   <header class="header">
@@ -49,11 +52,26 @@ a logo and navigation links.  ** The page is responsive and works with different
 
     <!-- Creates search bar that allows user to search for products, using search-bar and search-form
      to allow css and js to interact-->
-    <form class="search-bar" id="search-form">
-      <!-- Creates the text box where user will type-->
-      <input type="text" id="search-input" placeholder="Search products">
-      <!-- Creates the search button using type="submit" to make a click send the form -->
-      <button type="submit" class="search-button">&#128269;</button>
+    <form class="search-bar search" id="search-form" role="search" novalidate>
+      <label for="search-input">Search products</label>
+
+      <div class="search-controls">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Try AirPods"
+          maxlength="100"
+          autocomplete="off"
+          aria-describedby="search-error"
+        >
+        <button type="submit" class="search-button">Search</button>
+      </div>
+
+      <!-- tells js to show a message for a blank search. -->
+      <p id="search-error" class="error" role="alert" hidden></p>
+
+      <!-- tells js to put matching product suggestions here. -->
+      <ul id="suggestions" class="suggestions" aria-label="Product suggestions" hidden></ul>
     </form>
 
     <!-- Greeting, account and list link -->
@@ -68,28 +86,35 @@ a logo and navigation links.  ** The page is responsive and works with different
       <span class="bold-text">&amp; orders</span>
     </div>
 
-    <!-- Basket and cart item count using id="basket-count" to update number when item added to basket -->
-    <div class="basket">
-      &#128722; <span id="basket-count">0</span>
+    <!-- Basket button and cart item count using id="basket-count" to update number when item added to basket -->
+    <button type="button" class="basket" id="basket-open" aria-haspopup="dialog">
+      <span aria-hidden="true">&#128722;</span>
+      <span id="basket-count">0</span>
       <span class="bold-text">Basket</span>
-    </div>
+    </button>
+  
+
+    <!-- tells js to open and close this menu on small screens. -->
+    <button type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">
+    Menu
+    </button>
+    <!-- Each href matches the ID of a section further down the page. -->
+    <nav id="site-nav" aria-label="Shop sections">
+      <a href="#featured">Featured categories</a>
+      <a href="#best-sellers">Best sellers</a>
+      <a href="#top-rated">Top rated</a>
+      <a href="#enquiry">Enquiries</a>
+    </nav>
+
   </header>
 
-  <!-- SECTION 2: Navigation Bar - with false links -->
-  <nav class="nav-bar">
-    <a href="#">&#9776; All</a>
-    <a href="#">Browsing History</a>
-    <a href="#">Gift Cards</a>
-    <a href="#">Prime</a>
-    <a href="#">Customer Service</a>
-  </nav>
-
   <!-- Seperated section <main> to wrap all the main content -->
-  <main class="main-content">
+  <main class="main-content" id="products" tabindex="-1">
+  <p id="no-results" class="hidden">sorry, no results found, try again.</p>
+  
+  <!-- Section 3: Promotional Grid with pictures -->
 
-    <!-- Section 3: Promotional Grid with pictures -->
-
-    <section class="promo-grid">
+    <section class="promo-grid hide-on-search">
 
       <!--5 PROMO GRID TILES; includes pictures, captions and caters to deaf users-->
       <a href="#" class="promo-tile">
@@ -126,42 +151,42 @@ a logo and navigation links.  ** The page is responsive and works with different
     </section>
 
     <!-- Section 4: "Featured categories" displayed in circular imaages w/ captions -->
-    <section class="section">
+    <section class="section hide-on-search" id="featured">
       <!-- creates a big heading. -->
       <h2 class="section-title">Featured categories</h2>
 
-      <div class="category-row">
+      <div class="category-row" id="categories">
 
         <!-- creates the circles, allowing js to make it look clickable-->
-        <a href="#" class="category-item">
+        <a href="#products" class="category-item" data-category="Dresses">
           <div class="category-circle">
             <img src="images/cat-dresses.jpg" alt="Dresses">
           </div>
           <span class="category-name">Dresses</span>
         </a>
 
-        <a href="#" class="category-item">
+        <a href="#products" class="category-item" data-category="Shoes">
           <div class="category-circle">
             <img src="images/cat-shoes.jpg" alt="Shoes">
           </div>
           <span class="category-name">Shoes</span>
         </a>
 
-        <a href="#" class="category-item">
+        <a href="#products" class="category-item" data-category="Jewellery">
           <div class="category-circle">
             <img src="images/cat-jewellery.jpg" alt="Jewellery">
           </div>
           <span class="category-name">Jewellery</span>
         </a>
 
-        <a href="#" class="category-item">
+        <a href="#products" class="category-item" data-category="Handbags">
           <div class="category-circle">
             <img src="images/cat-handbags.jpg" alt="Handbags">
           </div>
           <span class="category-name">Handbags</span>
         </a>
 
-        <a href="#" class="category-item">
+        <a href="#products" class="category-item" data-category="Accessories">
           <div class="category-circle">
             <img src="images/cat-accessories.jpg" alt="Accessories">
           </div>
@@ -170,8 +195,48 @@ a logo and navigation links.  ** The page is responsive and works with different
       </div>
     </section>
 
+    <!-- filtering settings -->
+    <div class="filters" role="group" aria-label="Product filters">
+      <label for="price-filter">
+        Maximum price
+        <select id="price-filter">
+          <option value="">Any price</option>
+          <option value="50">$50</option>
+          <option value="100">$100</option>
+          <option value="200">$200</option>
+          <option value="500">$500</option>
+        </select>
+      </label>
+
+      <label for="rating-filter">
+        Minimum rating
+        <select id="rating-filter">
+          <option value="">Any rating</option>
+          <option value="4">4 stars</option>
+          <option value="4.5">4.5 stars</option>
+        </select>
+      </label>
+
+      <label for="sort-products">
+        Sort by
+        <select id="sort-products">
+          <option value="">Featured order</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+          <option value="rating">Highest rating</option>
+        </select>
+      </label>
+    </div>
+
+     <!-- Shows the result count and gives shoppers a way back to browsing. -->
+    <div class="results-bar">
+      <p id="result-status" role="status"></p>
+      <button type="button" id="clear-search" hidden>Clear search</button>
+      <button type="button" id="reset-filters" hidden>Reset filters</button>
+    </div>
+
     <!-- Section 5.1: Best Sellers row -->
-    <section class="section">
+    <section class="section" id="best-sellers">
 
       <!-- Heading + "See more" link sitting side by side. -->
       <div class="section-heading">
@@ -186,7 +251,7 @@ a logo and navigation links.  ** The page is responsive and works with different
         This section is for each 'product card', displaying image, price, product title, review
         and button to 'add to basket', also tells js to use data-name to update the basket number
         when added. Includes prime badge as well.
-        Source: data-* attributes - MDN Web Docs 
+        source:MDN Contributors(Aug 27,2026b)
              --------------------------------------------------------- -->
         <div class="product-card" data-name="laneige">
 
@@ -210,7 +275,8 @@ a logo and navigation links.  ** The page is responsive and works with different
             </div>
 
             <!-- The button that also adds to basket total -->
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
@@ -223,12 +289,13 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="price">$<span class="price-dollars">150</span><span class="price-cents">00</span></div>
             <div class="product-title">Amazon Fire TV Stick 4K Max (Newest Model)</div>
             <div class="rating"><span class="stars" data-rating="4"></span><span class="review-count">6,864</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
         <!-- Card 3 -->
-        <div class="product-card" data-name="ugreen case for iphone 18 pro max/17 pro max">
+        <div class="product-card" data-name="ugreen case for iphone 18 pro max/17 pro max" data-category="Accessories">
           <div class="product-image">
             <img src="images/product-3.jpg" alt="UGREEN Case for iPhone 18 Pro Max/17 Pro Max">
           </div>
@@ -237,12 +304,13 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="prime">&#10004;prime</div>
             <div class="product-title">UGREEN Case for iPhone 18 Pro Max/17 Pro Max</div>
             <div class="rating"><span class="stars" data-rating="4.8"></span><span class="review-count">1,280</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
         <!-- Card 4 -->
-        <div class="product-card" data-name="apple airpods 5 wireless earbuds">
+        <div class="product-card" data-name="apple airpods 5 wireless earbuds" data-category="Accessories">
           <div class="product-image">
             <img src="images/product-4.jpg" alt="Apple AirPods 5 Wireless Earbuds">
           </div>
@@ -251,7 +319,8 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="prime">&#10004;prime</div>
             <div class="product-title">Apple AirPods 5 Wireless Earbuds</div>
             <div class="rating"><span class="stars" data-rating="4.6"></span><span class="review-count">482</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
@@ -265,7 +334,8 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="prime">&#10004;prime</div>
             <div class="product-title">BIODANCE Bio-Collagen Real Deep Mask, Overnight Hydrogel Mask|34g x 4ea</div>
             <div class="rating"><span class="stars" data-rating="4.6"></span><span class="review-count">718</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
@@ -274,7 +344,7 @@ a logo and navigation links.  ** The page is responsive and works with different
 
     <!--Section 5.2: Top Rated row -->
 
-    <section class="section">
+    <section class="section" id="top-rated">
       <div class="section-heading">
         <h2 class="section-title">Top rated</h2>
         <a href="#" class="see-more">See more</a>
@@ -283,14 +353,15 @@ a logo and navigation links.  ** The page is responsive and works with different
       <div class="product-row">
 
         <!-- Card 1 -->
-        <div class="product-card" data-name="sony wh1000xm6 noise cancelling wireless headphones, pink">
+        <div class="product-card" data-name="sony wh1000xm6 noise cancelling wireless headphones, pink" data-category="Accessories">
           <div class="product-image"><img src="images/product-6.jpg" alt="Sony WH1000XM6 Noise Cancelling Wireless Headphones, Pink"></div>
           <div class="product-info">
             <div class="price">$<span class="price-dollars">496</span><span class="price-cents">00</span></div>
             <div class="prime">&#10004;prime</div>
             <div class="product-title">Sony WH1000XM6 Noise Cancelling Wireless Headphones, Pink</div>
             <div class="rating"><span class="stars" data-rating="4.2"></span><span class="review-count">426</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
@@ -302,7 +373,8 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="prime">&#10004;prime</div>
             <div class="product-title">2L Dehumidifiers for Room Damp,Air Home Dehumidifier for Home Air Purifier with LED Light</div>
             <div class="rating"><span class="stars" data-rating="4.2"></span><span class="review-count">116</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
@@ -314,19 +386,21 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="prime">&#10004;prime</div>
             <div class="product-title">Neween Linen Sheer Curtains Set of 2 Woven Voile Panel, Natural, 132x274cm</div>
             <div class="rating"><span class="stars" data-rating="4.5"></span><span class="review-count">224</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
         <!-- Card 4 -->
-        <div class="product-card" data-name="ray ban meta gen 2 wayfarer">
+        <div class="product-card" data-name="ray ban meta gen 2 wayfarer" data-category="Accessories">
           <div class="product-image"><img src="images/product-9.jpg" alt="Ray Ban Meta Gen 2 Wayfarer"></div>
           <div class="product-info">
             <div class="price">$<span class="price-dollars">630</span><span class="price-cents">00</span></div>
             <div class="prime">&#10004;prime</div>
             <div class="product-title">Ray Ban Meta Gen 2 Wayfarer</div>
             <div class="rating"><span class="stars" data-rating="4.5"></span><span class="review-count">944</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
@@ -338,11 +412,46 @@ a logo and navigation links.  ** The page is responsive and works with different
             <div class="prime">&#10004;prime</div>
             <div class="product-title">CompTIA Security+ Get Certified Get Ahead: SY0-701 Study Guide</div>
             <div class="rating"><span class="stars" data-rating="4.6"></span><span class="review-count">422</span></div>
-            <button class="add-to-basket">Add to basket</button>
+            <button type="button" class="add-to-basket">Add to basket</button>
+            <p class="item-feedback" role="status"></p>
           </div>
         </div>
 
       </div>
+    </section>
+    
+    <div id="filtered-grid" class="product-row" hidden></div>
+    
+    <!--Enquiry form -->
+    <section id="enquiry" aria-labelledby="enquiry-heading">
+      <h2 id="enquiry-heading">Product enquiry</h2>
+      <p>Use sample details to preview your question.</p>
+
+      <form id="enquiry-form" novalidate>
+        <label for="enquiry-email">Email address (required)</label>
+        <input
+          type="email"
+          id="enquiry-email"
+          required
+          maxlength="120"
+          autocomplete="email"
+          aria-describedby="email-error"
+        >
+        <p id="email-error" class="error" hidden></p>
+
+        <label for="enquiry-message">Your question (required)</label>
+        <textarea
+          id="enquiry-message"
+          required
+          rows="4"
+          maxlength="500"
+          aria-describedby="message-error"
+        ></textarea>
+        <p id="message-error" class="error" hidden></p>
+
+        <button type="submit">Preview enquiry</button>
+        <p id="enquiry-result" role="status"></p>
+      </form>
     </section>
 
   </main>
@@ -369,6 +478,22 @@ a logo and navigation links.  ** The page is responsive and works with different
 
   <p class="footer-note">This is a prototype page created by Kaylar Imaitum. Not real.</p>
   </footer>
+
+  <!-- basket button in the header opens this panel. -->
+  <dialog id="basket-panel" aria-labelledby="basket-heading">
+    <div class="panel-heading">
+      <h2 id="basket-heading">Your basket</h2>
+      <button type="button" id="basket-close" autofocus>Close</button>
+    </div>
+
+    <p id="basket-empty">Your basket is empty.</p>
+
+    <!-- js adds product names, quantities and Remove buttons here. -->
+    <ul id="basket-items"></ul>
+
+    <!-- js calculates and displays the subtotal here. -->
+    <p id="basket-total" role="status"></p>
+  </dialog>
 
   <!-- script made to go at the bottom so the page loads first, and so jQuery comes before script.
        js in order for it it to work. Loads the jQuery library from the internet (a "CDN").User 
